@@ -1,24 +1,24 @@
 ---
-const {pageTitle} = Astro.props;
+// Shared page shell: every page passes in a title and its own content
+const { pageTitle } = Astro.props;
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="stylesheet" href ="/style/style.css" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{pageTitle}</title>
-	</head>
-	<body class = "full__teal_band">
-		<Header/>
-        <main>
-            <h1>{pageTitle}</h1>
-            <slot />
-        </main>
-		<Footer/>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Fonts: a serif for headings, a matching sans for text -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap" />
+    <link rel="stylesheet" href="/style/style.css" />
+    <title>{pageTitle} | Kaitlyn Walker</title>
+  </head>
+  <body>
+    <Header />
+    <main><slot /></main>
+    <Footer />
+  </body>
 </html>

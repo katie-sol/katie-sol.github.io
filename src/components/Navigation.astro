@@ -1,5 +1,10 @@
-<div id = "menu" class = "nav">
-    <a href = "/">Home</a>
-    <a href = "/about">About</a>
-    <a href = "/Projects">Projects</a>
-</div>
+---
+// Used to mark the link for the page you're on
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [['/', 'Home'], ['/Projects', 'Projects'], ['/about', 'About']];
+---
+<nav>
+  {links.map(([href, label]) => (
+    <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+  ))}
+</nav>

@@ -1,22 +1,41 @@
 ---
-const pageTitle = "About";
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout>
-	<!-- astro <slot /> -->
-	<section class = "full__teal_band">
-	<h2>Projects</h2>
-	<section class = "container full__three_column gap__3_rem">
-	<p>
-		This is a procedural dungeon game that I created where you play as a mage who uses magic to attack and defeat enemies that spawn in waves. I coded this game using the python language and pygame logic. Larger waves depending on the difficulty that you choose. There are powerups to help you beat the game, and the magic is actually animated. There is a fog of war so that the map is not immediately all revealed to the player and they player has to reveal the map as they play. The map is also procedurely generated everytime you start a new round.
-	</p>
-	<img src ="/img/Dungeon-game.png" alt="Procedural dungeon game I created" />
-	</section>
-	<section class = "container full__three_column gap__3_rem">
-	<p>
-		This is a website I built from a Website brief I made a figma design of it before I used HTML, CSS, and Javascript to construct the webpage to the standards of the design brief that was given to me.
-	</p>
-	<img src ="/img/Webco-website.png" alt="Webco Widget Website" />
-	</section>
-	</section>
+<BaseLayout pageTitle="Projects">
+  <h1>Projects</h1>
+
+  <!-- Each "project" block is text beside a screenshot -->
+  <article class="project">
+    <div>
+      <h2>Procedural dungeon game</h2>
+      <p>A Python and Pygame game I built with a friend. You play a mage fighting waves of enemies with animated magic.</p>
+      <ul>
+        <li>A new map is generated every round</li>
+        <li>Fog of war reveals the map as you explore</li>
+        <li>Wave size scales with difficulty, with power-ups to help</li>
+      </ul>
+    </div>
+    <img src="/img/Dungeon-game.png" alt="Title screen of the procedural dungeon game" />
+  </article>
+
+  <article class="project">
+    <div>
+      <h2>Webco widget website</h2>
+      <p>I designed this site in Figma from a client-style brief, then built it to that spec with HTML, CSS and JavaScript.</p>
+    </div>
+    <img src="/img/Webco-website.png" alt="Webco home page with a precision bolt" />
+  </article>
+
+  <section>
+    <h2>Open-source contributions</h2>
+    <p>Pull requests currently open for review.</p>
+    <div class="row">
+      <h3><a href="https://github.com/GatorEducator/gatorgrader/pull/302">GatorGrader</a></h3>
+      <p>Handled empty and non-UTF-8 command output, and added a passing test.</p>
+    </div>
+    <div class="row">
+      <h3><a href="https://github.com/GatorEducator/gatorgrade/pull/268">GatorGrade</a></h3>
+      <p>Added path utilities for consistent file paths across operating systems.</p>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,49 +1,34 @@
 ---
-const pageTitle = "Home";
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Circle from '../components/Circle.jsx';
+import Skills from '../components/Circle.jsx';
 ---
-<BaseLayout>
-	<!-- astro <slot /> -->
-	<section class = "full__teal_band">
-	<div class = "half__centered">
-	<h1 class = "centered">Introduction</h1>
-	<section class = "third-centered">
-		<div>
-			<p>Welcome to my Portfolio! You'll find important information such as my education, skills, and career profile on this page.</p>
-		</div>
-		<img src ="/img/Bimmer.png" alt = "Image placeholder" />
-	</section>
-	<h2 class = "centered">Education</h2>
-	<section class = "container full__three_column gap__3_rem">
-		<img src="/img/Allegheny.png" alt ="Allegheny College" />
-		<div>
-			<p>Allegheny College 2024-Current</p>
-			<p>Major: Software Engineering</p>
-			<p>Minor: Women's gender and sexuality studies</p>
-			<p>Microcredentials: Software development with python & Programming with Web technologies</p>
-		</div>
-	</section>
-	<Circle client:load />
-	<h2 class = "centered">Career</h2>
-	<div class = "container">
-		<div class = "card__three_column">
-			<div class = "skill-card">
-				<h3>Amazon</h3>
-				<div class = "row__skill_card"><p>Warehouse Associate</p></div>
-				<div class = "row__skill_card"><p>2024-2025</p></div>
-			</div>
-			<div class = "skill-card">
-				<h3>McDonalds</h3>
-				<div class = "row__skill_card"><p>Cook</p></div>
-				<div class = "row__skill_card"><p>2024-2026</p></div>
-			</div>
-			<div class = "skill-card">
-				<h3>Dollar General</h3>
-				<div class = "row__skill_card"><p>Cashier</p></div>
-				<div class = "row__skill_card"><p>2025-2025</p></div>
-			</div>
-		</div>
-	</div>
-	</section>
+<BaseLayout pageTitle="Home">
+  <!-- Intro: who you are, in one glance -->
+  <section class="hero">
+    <h1>Software engineering student at Allegheny College</h1>
+    <p>I'm Kaitlyn. I build games and websites, and I've been contributing to open-source Python tools. I expect to graduate in May 2028.</p>
+    <p><a class="button" href="/Projects">See my projects</a> <a href="https://github.com/katie-sol">View my GitHub</a></p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <img class="wide" src="/img/Allegheny.png" alt="Brooks Hall at Allegheny College" />
+    <div class="row">
+      <h3>2024 to present</h3>
+      <div>
+        <p><strong>Allegheny College, Alden Scholar.</strong></p>
+        <p>Double Major in Software Engineering and Women's Gender and Sexuality Studies</p>
+        <p>Microcredentials: Software Development with Python; Programming with Web Technologies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- No client:load needed, because nothing here is interactive -->
+  <Skills />
+
+  <section>
+    <h2>Work experience</h2>
+    <div class="row"><h3>Since April 2025</h3><p><strong>Cook</strong>, McDonald's</p></div>
+    <div class="row"><h3>Summers 2024–2026</h3><p><strong>Warehouse Associate</strong>, Amazon</p></div>
+  </section>
 </BaseLayout>
